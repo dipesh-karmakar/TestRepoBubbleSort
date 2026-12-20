@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit(src/**)",
+      "Edit(include/**)",
+      "Edit(tests/**)",
+      "Edit(.ai/summary.md)",
+      "Bash(make:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(git reset:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(rm:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(Makefile)",
+      "Edit(scripts/**)",
+      "Edit(Jenkinsfile)",
+      "Edit(.claude/**)",
+      "Edit(CLAUDE.md)"
+    ]
+  }
+}
