@@ -1,0 +1,7 @@
+build/
+.env
+.env.*
+misra/rule_texts.txt
+*.o
+*.gcda
+*.gcno
