@@ -147,6 +147,12 @@ TEST(IsSorted, DetectsSortedAndUnsorted)
     EXPECT_FALSE(bubble_sort_is_sorted_i32(not_sorted, 3U, BS_ASCENDING));
 }
 
+TEST(IsSorted, DetectsInversionAtFirstPair)
+{
+    const int32_t not_sorted[] = {2, 1, 1};
+    EXPECT_FALSE(bubble_sort_is_sorted_i32(not_sorted, 3U, BS_ASCENDING));
+}
+
 TEST(IsSorted, EmptyAndSingleAreSorted)
 {
     const int32_t one[] = {1};
