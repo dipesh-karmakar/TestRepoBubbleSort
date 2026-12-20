@@ -108,3 +108,13 @@ help:
 	@echo "make misra      free MISRA C:2012 subset (cppcheck addon)"
 	@echo "make coverage   gcov/gcovr report with thresholds"
 	@echo "make check      everything, writes $(REPORTS)/summary.md"
+
+# ---- application and library --------------------------------------------------
+APP_BIN := $(BUILD)/bubblesort_demo
+
+.PHONY: app lib
+app: $(LIB_OBJ) app/main.c
+	$(CC) $(CFLAGS) app/main.c $(LIB_OBJ) -o $(APP_BIN)
+
+lib: $(LIB_OBJ)
+	ar rcs $(BUILD)/libbubblesort.a $(LIB_OBJ)
