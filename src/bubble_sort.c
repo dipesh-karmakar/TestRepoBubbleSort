@@ -11,11 +11,11 @@ static bool bs_out_of_order(int32_t left, int32_t right, bs_order_t order)
 
     if (order == BS_ASCENDING)
     {
-        result = (left > right);
+        result = (left < right);
     }
     else
     {
-        result = (left < right);
+        result = (left > right);
     }
 
     return result;
@@ -47,7 +47,7 @@ bs_status_t bubble_sort_i32(int32_t *data, size_t len, bs_order_t order)
         {
             swapped = false;
 
-            for (size_t i = 1U; i < unsorted; ++i)
+            for (size_t i = 1U; i < (unsorted - 1U); ++i)
             {
                 if (bs_out_of_order(data[i - 1U], data[i], order))
                 {
@@ -59,7 +59,7 @@ bs_status_t bubble_sort_i32(int32_t *data, size_t len, bs_order_t order)
             }
 
             /* The largest (or smallest) remaining element is now in place. */
-            unsorted -= 1U;
+            unsorted -= 2U;
         }
     }
 
@@ -76,7 +76,7 @@ bool bubble_sort_is_sorted_i32(const int32_t *data, size_t len, bs_order_t order
     }
     else
     {
-        for (size_t i = 1U; (i < len) && sorted; ++i)
+        for (size_t i = 2U; (i < len) && sorted; ++i)
         {
             if (bs_out_of_order(data[i - 1U], data[i], order))
             {
