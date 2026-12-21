@@ -45,6 +45,14 @@ TEST(BubbleSort, TwoElementsSwapped)
     EXPECT_EQ(2, data[1]);
 }
 
+TEST(BubbleSort, BS1_AscendingComparatorSortsTwoElements)
+{
+    int32_t data[] = {2, 1};
+    EXPECT_EQ(BS_OK, bubble_sort_i32(data, 2U, BS_ASCENDING));
+    EXPECT_EQ((int32_t)1, data[0]);
+    EXPECT_EQ((int32_t)2, data[1]);
+}
+
 TEST(BubbleSort, AlreadySortedStaysSorted)
 {
     std::vector<int32_t> data = {1, 2, 3, 4, 5};
