@@ -45,6 +45,22 @@ TEST(BubbleSort, TwoElementsSwapped)
     EXPECT_EQ(2, data[1]);
 }
 
+TEST(BubbleSort, BS1_AscendingSortsSmallerValuesFirst)
+{
+    int32_t pair[] = {2, 1};
+    EXPECT_EQ(BS_OK, bubble_sort_i32(pair, 2U, BS_ASCENDING));
+    EXPECT_EQ(1, pair[0]);
+    EXPECT_EQ(2, pair[1]);
+
+    int32_t data[] = {3, 1, 2, 5, 4};
+    EXPECT_EQ(BS_OK, bubble_sort_i32(data, 5U, BS_ASCENDING));
+    EXPECT_EQ(1, data[0]);
+    EXPECT_EQ(2, data[1]);
+    EXPECT_EQ(3, data[2]);
+    EXPECT_EQ(4, data[3]);
+    EXPECT_EQ(5, data[4]);
+}
+
 TEST(BubbleSort, AlreadySortedStaysSorted)
 {
     std::vector<int32_t> data = {1, 2, 3, 4, 5};
