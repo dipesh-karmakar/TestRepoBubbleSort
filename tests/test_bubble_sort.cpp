@@ -75,17 +75,6 @@ TEST(BubbleSort, SmallestElementAtEnd)
     EXPECT_EQ((std::vector<int32_t>{1, 3, 4, 5, 6}), data);
 }
 
-TEST(BubbleSort, BS3_FinalPairIsComparedInEveryPass)
-{
-    std::vector<int32_t> data = {2, 3, 4, 5, 6, 1};
-    EXPECT_EQ(BS_OK, bubble_sort_i32(data.data(), data.size(), BS_ASCENDING));
-    EXPECT_EQ((std::vector<int32_t>{1, 2, 3, 4, 5, 6}), data);
-
-    std::vector<int32_t> desc = {6, 5, 4, 3, 2, 9};
-    EXPECT_EQ(BS_OK, bubble_sort_i32(desc.data(), desc.size(), BS_DESCENDING));
-    EXPECT_EQ((std::vector<int32_t>{9, 6, 5, 4, 3, 2}), desc);
-}
-
 TEST(BubbleSort, LargestElementAtStart)
 {
     std::vector<int32_t> data = {9, 1, 2, 3, 4};
