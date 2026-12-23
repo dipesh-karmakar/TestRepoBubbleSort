@@ -75,6 +75,13 @@ TEST(BubbleSort, SmallestElementAtEnd)
     EXPECT_EQ((std::vector<int32_t>{1, 3, 4, 5, 6}), data);
 }
 
+TEST(BubbleSort, BS3_FinalAdjacentPairIsCompared)
+{
+    std::vector<int32_t> data = {2, 5, 8, 9, 1};
+    EXPECT_EQ(BS_OK, bubble_sort_i32(data.data(), data.size(), BS_ASCENDING));
+    EXPECT_EQ((std::vector<int32_t>{1, 2, 5, 8, 9}), data);
+}
+
 TEST(BubbleSort, LargestElementAtStart)
 {
     std::vector<int32_t> data = {9, 1, 2, 3, 4};
